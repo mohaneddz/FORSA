@@ -79,6 +79,22 @@ async def structured_chat_endpoint(payload: StructuredChatRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@router.post("/sources")
+@log_execution_time
+async def sources_endpoint(payload: StructuredChatRequest):
+    """The passages that would ground an answer to the first question, without calling the LLM."""
+    text = next(iter(next(iter(payload.question.values())).values()))
+    chunks, _ = (await asyncio.to_thread(build_prompts, [text]))[0]
+    return {"passages": [
+        {
+            "source": result.chunk.metadata.get("file", result.chunk.metadata.get("source", "Unknown")),
+            "score": result.score,
+            "excerpt": result.chunk.content[:280],
+        }
+        for result in chunks
+    ]}
+
+
 def build_prompt(question_text: str, timings: Dict[str, float] = None) -> Tuple[list, list]:
     """Single-question form of build_prompts. Returns (context_chunks, messages)."""
     return build_prompts([question_text], timings=timings)[0]
