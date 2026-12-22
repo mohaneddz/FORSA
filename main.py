@@ -1,4 +1,7 @@
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from api import chat, embeddings, cache
 import logging
 from logger_config import setup_logging
@@ -12,6 +15,8 @@ app = FastAPI(title="Heavy RAG LOCAL System")
 app.include_router(chat.router, prefix="/api/chat", tags=["Chat"])
 app.include_router(embeddings.router, prefix="/api/embeddings", tags=["Embeddings"])
 app.include_router(cache.router, prefix="/api/cache", tags=["Cache"])
+
+app.mount("/app", StaticFiles(directory=Path(__file__).parent / "web", html=True))
 
 @app.get("/")
 async def root():

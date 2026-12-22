@@ -137,7 +137,7 @@ python preprocess.py
 python rebuild_index.py --keep-chunks
 ```
 
-Run the API (docs at http://localhost:8000/docs):
+Run the API (web interface at http://localhost:8000/app, docs at http://localhost:8000/docs). The interface shows the retrieved passages (`POST /api/chat/sources`) next to each answer:
 
 ```bash
 python main.py

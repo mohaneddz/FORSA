@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forsa</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <aside>
+    <h1>Forsa</h1>
+    <p>Réponses tirées des documents commerciaux, en français et en arabe.</p>
+    <h2>Questions récentes</h2>
+    <ul id="history"></ul>
+  </aside>
+  <main>
+    <form id="ask">
+      <input id="question" dir="auto" placeholder="Posez une question · اطرح سؤالاً" autocomplete="off">
+      <button type="submit">Demander</button>
+    </form>
+    <article id="answer" hidden>
+      <h2 id="asked" dir="auto"></h2>
+      <p id="status"></p>
+      <p id="reply" dir="auto"></p>
+    </article>
+  </main>
+  <section id="evidence">
+    <h2>Passages utilisés</h2>
+    <ol id="sources"></ol>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>
