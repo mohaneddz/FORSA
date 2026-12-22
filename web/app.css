@@ -1,0 +1,61 @@
+:root {
+  --ink: #0f2a4a;
+  --muted: #5b7290;
+  --paper: #f4f7fb;
+  --line: #dbe4f0;
+  --blue: #0a66d6;
+  --green: #118a5c;
+  --amber: #b86e00;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr 400px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
+}
+h1 { font-size: 32px; }
+h2 { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+ul, ol { list-style: none; }
+aside { display: flex; flex-direction: column; gap: 16px; padding: 32px 24px; background: var(--ink); color: #fff; overflow: auto; }
+aside p, aside h2 { color: #a9c0dd; }
+aside h2 { margin-top: 16px; }
+#history button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+}
+#history button:hover { background: #1b3b63; }
+main { display: flex; flex-direction: column; gap: 24px; padding: 32px; overflow: auto; }
+form { display: flex; gap: 12px; }
+#question {
+  flex: 1;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  box-shadow: 0 8px 24px #0f2a4a12;
+}
+form button { padding: 0 24px; border: 0; border-radius: 14px; background: var(--blue); color: #fff; font: 600 15px "Segoe UI", sans-serif; cursor: pointer; }
+article { padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+#asked { font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+#status { display: inline-block; margin: 14px 0; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #e3f5ed; color: var(--green); }
+#status.refused { background: #fdf0dc; color: var(--amber); }
+#reply { font-size: 18px; white-space: pre-wrap; }
+#evidence { display: flex; flex-direction: column; gap: 16px; padding: 32px 24px; border-left: 1px solid var(--line); background: #fff; overflow: auto; }
+#sources { display: flex; flex-direction: column; gap: 12px; }
+#sources li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+#sources header { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+#sources meter { width: 100%; height: 8px; }
+#sources p { font-size: 13px; color: var(--muted); }
